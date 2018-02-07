@@ -31,11 +31,58 @@ $options = [
 ];
 ```
 
-#### Usage  
+#### Functions/Methods  
 
-| property                 | description                                           |
-| :---                     | ---:                                                  |
-| `$steamlogin->login()`   | redirects the user to steam via `header()`            |
-| `$steamlogin->logout()`  | destroys the session and redirect users back          |
-| `$steamlogin->loginURL`  | URL of the steam openid for the current request       |
-| `$steamlogin->player`    | object containing player's information (if validated) |
+| property                       | description                                           |
+| :---                           | :---                                                  |
+| `SteamLogin::validRequest()`   | static function to check if `$_GET` has all the required parameters <br> can be used to check before outputting `->player`         |
+| `$steamlogin->login()`         | redirects the user to steam via `header()`            |
+| `$steamlogin->logout()`        | destroys the session and redirect users back          |
+| `$steamlogin->loginURL`        | URL of the steam openid for the current request       |
+| `$steamlogin->player`          | object containing player's information (if validated) |
+
+#### Example
+
+w sessions enabled
+
+```php
+<?php
+
+require_once __DIR__.'/vendor/autoload.php';
+use kanalumaddela\SteamLogin\SteamLogin;
+
+$options = [
+    'method' => 'xml',
+    'api_key' => '',
+    'timeout' => 15,
+    'session' => [
+        'name' => 'SteamLogin', // gets converted to snake case e.g. My Site -> My_Site
+        'lifetime' => 0,
+        'path' => str_replace(basename(__FILE__), '', $_SERVER['PHP_SELF']),
+        'secure' => isset($_SERVER["HTTPS"])
+    ],
+];
+
+// init instance
+$steamlogin = new SteamLogin();
+
+// redirect to steam
+if ($_SERVER['QUERY_STRING'] == 'login') {
+    $steamlogin->login();
+}
+
+// logout
+if ($_SERVER['QUERY_STRING'] == 'logout') {
+    $steamlogin->logout();
+}
+
+// show login or user info
+if (!isset($_SESSION['steamid'])) {
+    echo '<a href="?login">'.SteamLogin::button('large', true).'</a>';
+} else {
+    echo '<a href="?logout">Logout</a>';
+    echo '<pre>';
+    print_r($_SESSION);
+    echo '</pre>';
+}
+```
