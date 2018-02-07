@@ -37,7 +37,7 @@ $options = [
 
 | property                             | description                                           |
 | :---                                 | :---                                                  |
-| `SteamLogin::validRequest()`         | static function to check if `$_GET` has all the required <br> parameters can be used to check before outputting `->player`         |
+| `SteamLogin::validRequest()`         | static function to check if `$_GET` has all the required <br> parameters can be used to check <br> before outputting `->player`         |
 | `SteamLogin::button($type, $img)`    | returns the image url or the `<img>` element <br> for the sign in through steam button |
 | `$steamlogin->login()`               | redirects the user to steam via `header()`            |
 | `$steamlogin->logout()`              | destroys the session and redirect users back          |
