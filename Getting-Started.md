@@ -31,58 +31,38 @@ $options = [
 ];
 ```
 
+# Usage
+
 #### Functions/Methods  
 
-| property                       | description                                           |
-| :---                           | :---                                                  |
-| `SteamLogin::validRequest()`   | static function to check if `$_GET` has all the required parameters <br> can be used to check before outputting `->player`         |
-| `$steamlogin->login()`         | redirects the user to steam via `header()`            |
-| `$steamlogin->logout()`        | destroys the session and redirect users back          |
-| `$steamlogin->loginURL`        | URL of the steam openid for the current request       |
-| `$steamlogin->player`          | object containing player's information (if validated) |
+| property                             | description                                           |
+| :---                                 | :---                                                  |
+| `SteamLogin::validRequest()`         | static function to check if `$_GET` has all the required parameters <br> can be used to check before outputting `->player`         |
+| `SteamLogin::button($type, $img)`    | returns the image url or the `<img>` element for the sign in through steam button |
+| `$steamlogin->login()`               | redirects the user to steam via `header()`            |
+| `$steamlogin->logout()`              | destroys the session and redirect users back          |
+| `$steamlogin->loginURL`              | URL of the steam openid for the current request       |
+| `$steamlogin->player`                | object containing player's information (if validated) |
 
-#### Example
+#### Player Info
 
-w sessions enabled
+`$player = $steamlogin->player;`
 
-```php
-<?php
+**Bolded** - Available via XML method only  
+*Italicized* - Available via API method only
 
-require_once __DIR__.'/vendor/autoload.php';
-use kanalumaddela\SteamLogin\SteamLogin;
-
-$options = [
-    'method' => 'xml',
-    'api_key' => '',
-    'timeout' => 15,
-    'session' => [
-        'name' => 'SteamLogin', // gets converted to snake case e.g. My Site -> My_Site
-        'lifetime' => 0,
-        'path' => str_replace(basename(__FILE__), '', $_SERVER['PHP_SELF']),
-        'secure' => isset($_SERVER["HTTPS"])
-    ],
-];
-
-// init instance
-$steamlogin = new SteamLogin();
-
-// redirect to steam
-if ($_SERVER['QUERY_STRING'] == 'login') {
-    $steamlogin->login();
-}
-
-// logout
-if ($_SERVER['QUERY_STRING'] == 'logout') {
-    $steamlogin->logout();
-}
-
-// show login or user info
-if (!isset($_SESSION['steamid'])) {
-    echo '<a href="?login">'.SteamLogin::button('large', true).'</a>';
-} else {
-    echo '<a href="?logout">Logout</a>';
-    echo '<pre>';
-    print_r($_SESSION);
-    echo '</pre>';
-}
-```
+| var                      | description           | example |
+| :---                     | :---                  | ---: |
+| $player->steamid         | 64 bit steamid        | 76561198152390718 |
+| $player->steamid2        | 32 bit steamid        | STEAM_0:0:96062495 |
+| $player->steamid3        | SteamID3              | [U:1:192124990] |
+| $player->name            | name                  | kanalumaddela |
+| $player->realName        | real name             | Sam |
+| $player->playerState     | status                | Online/Offline |
+| $player->stateMessage    | status message        | Online/Offline <br> **Last Online/In Game <game>** <br> *Busy/Away/Snooze/Looking to <trade/play>* |
+| $player->privacyState    | profile privacy       | Private <br> **Friendsonly** |
+| $player->visibilityState | visibility state      | <1/2/3> |
+| $player->avatarSmall     | small avatar          | avatar url <br> **cdn.akamai.steamstatic.com** (http) <br> *steamcdn-a.akamaihd.net* (https) |
+| $player->avatarMedium    | medium avatar         | ^ |
+| $player->avatarLarge     | large avatar          | ^ |
+| $player->joined          | date of joining steam | January 1st, 2018 (format is consistent XML method) |
