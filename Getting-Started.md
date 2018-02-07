@@ -38,7 +38,7 @@ $options = [
 | property                             | description                                           |
 | :---                                 | :---                                                  |
 | `SteamLogin::validRequest()`         | static function to check if `$_GET` has all the required <br> parameters can be used to check <br> before outputting `->player`         |
-| `SteamLogin::button($type, $img)`    | returns the image url or the `<img>` element <br> for the sign in through steam button |
+| `SteamLogin::button($type, $img)`    | returns the image url or the `<img>` element <br> for the sign in through steam button <br> `small` - ![](https://steamcommunity-a.akamaihd.net/public/images/signinthroughsteam/sits_01.png) <br> `large` - ![](https://steamcommunity-a.akamaihd.net/public/images/signinthroughsteam/sits_02.png) |
 | `$steamlogin->login()`               | redirects the user to steam via `header()`            |
 | `$steamlogin->logout()`              | destroys the session and redirect users back          |
 | `$steamlogin->loginURL`              | URL of the steam openid for the current request       |
