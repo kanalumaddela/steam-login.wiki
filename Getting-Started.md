@@ -42,7 +42,7 @@ $options = [
 | `$steamlogin->login()`               | redirects the user to steam via `header()`            |
 | `$steamlogin->logout()`              | destroys the session and redirect users back          |
 | `$steamlogin->loginURL`              | URL of the steam openid for the current request       |
-| `$steamlogin->player`                | object containing player's information (if validated) |
+| `$steamlogin->getPlayerInfo()`       | get array of player's info from steam, not required if using sessions |
 
 #### Player Info
 
