@@ -31,6 +31,10 @@ $options = [
 ];
 ```
 
+```php
+$suppress = true; // hide some exceptions and use workarounds 
+```
+
 # Usage
 
 #### Functions/Methods  
@@ -42,11 +46,13 @@ $options = [
 | `$steamlogin->login()`               | redirects the user to steam via `header()`            |
 | `$steamlogin->logout()`              | destroys the session and redirect users back          |
 | `$steamlogin->loginURL`              | URL of the steam openid for the current request       |
-| `$steamlogin->getPlayerInfo()`       | get array of player's info from steam, not required if using sessions |
+| `$steamlogin->getPlayerInfo()`       | get array of player's info including steam profile info, not required if using sessions |
 
 #### Player Info
 
-`$player = $steamlogin->player;`
+*if you are using the session method, this info is already there, the keys are the same*
+
+`$player = $steamlogin->getPlayerInfo();`
 
 **Bolded** - Available via XML method only  
 *Italicized* - Available via API method only
